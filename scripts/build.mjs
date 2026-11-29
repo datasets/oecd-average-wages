@@ -106,12 +106,28 @@ const EXPECTED_PPP_ONLY = [
 ].sort();
 if (pppOnly.sort().join() !== EXPECTED_PPP_ONLY.join()) fail(`USD PPP-only observations changed: ${pppOnly.join(", ")}`);
 
-const FIELDS = ["country_code", "country", "year", "wage_usd_ppp_constant", "wage_ncu_constant", "wage_ncu_current", "currency", "base_year"];
+// Publisher-assigned caution flag on the PPP value (not an OECD status). Anchor years such as TUR 2009 or CRI 2023 are not flagged.
+const REPEATED = new Set([
+  ...["1990", "1991", "1992", "1993", "1994", "1995", "1996", "1997"].map((y) => `TUR ${y}`),
+  ...["1990", "1991", "1992", "1993", "1994"].map((y) => `ISR ${y}`),
+  ...["1991", "1992", "1993", "1994"].map((y) => `EST ${y}`),
+  "DEU 1990", "CRI 2024",
+]);
+const flagFor = (a, y) => {
+  const k = `${a} ${y}`;
+  if (a === "TUR" && +y >= 1998 && +y <= 2008) return "repeated_with_inconsistent_ncu";
+  if (REPEATED.has(k)) return "repeated_without_ncu";
+  if (EXPECTED_PPP_ONLY.includes(k)) return "ppp_without_ncu";
+  return "";
+};
+const FIELDS = ["country_code", "country", "year", "wage_usd_ppp_constant", "wage_ncu_constant", "wage_ncu_current", "currency", "base_year", "ppp_quality_flag"];
 const esc = (s) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
 const rows = [...cells.entries()]
-  .map(([key, c]) => { const [a, y] = key.split("|"); return { country_code: a, country: names.get(a), year: y, ...c, currency: currency.get(a) || "", base_year: base.get(a) ?? "" }; })
+  .map(([key, c]) => { const [a, y] = key.split("|"); return { country_code: a, country: names.get(a), year: y, ...c, currency: currency.get(a) || "", base_year: base.get(a) ?? "", ppp_quality_flag: flagFor(a, y) }; })
   .sort((p, q) => p.country.localeCompare(q.country, "en") || p.year - q.year);
 const out = [FIELDS.join(","), ...rows.map((r) => FIELDS.map((f) => esc(r[f] ?? "")).join(","))].join("\n") + "\n";
 writeFileSync(join(ROOT, "data", "average-wages.csv"), out);
 const count = (f) => rows.filter((r) => r[f]).length;
+const flags = {}; for (const r of rows) if (r.ppp_quality_flag) flags[r.ppp_quality_flag] = (flags[r.ppp_quality_flag] || 0) + 1;
+console.log(`ppp_quality_flag: ${JSON.stringify(flags)}`);
 console.log(`average-wages.csv: ${rows.length} rows, ${byArea.size} countries; ${count("wage_usd_ppp_constant")} USD PPP, ${count("wage_ncu_constant")} constant NCU, ${count("wage_ncu_current")} current NCU values; ${aggregate} OECD-aggregate observations left out`);

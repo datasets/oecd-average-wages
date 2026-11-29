@@ -4,11 +4,11 @@ Dataset: https://datahub.io/core/oecd-average-wages
 
 ## One-liner
 
-OECD average annual wages per full-time equivalent employee for all 38 OECD countries, 1990-2025: in constant 2025 US dollars at PPP (comparable across countries) and in national currency. One tidy CSV, OECD's values unchanged.
+OECD average annual wage estimates per full-time equivalent dependent employee for all 38 OECD countries, with coverage varying within 1990–2025: constant-price US dollar PPP and national-currency series. The stated base is 2025 prices and 2025 PPPs; Iceland's observation-level base period is unspecified. Bulgaria, Croatia and Romania also have national-currency series. One tidy CSV, OECD's wage values unchanged.
 
 ## Short post
 
-Real average wages fell between 2000 and 2024 in three OECD countries: Italy (-4.0%), Japan (-2.8%) and Greece (-0.6%). They nearly tripled in Lithuania (+191.4%). US +28.0%, UK +19.4%, Germany +16.9%. OECD data, constant 2025 prices at 2025 USD PPPs, tidy CSV: https://datahub.io/core/oecd-average-wages
+Among the 34 OECD countries included in this comparison, real average wages fell between 2000 and 2024 only in Italy (-4.0%), Japan (-2.8%) and Greece (-0.6%). Lithuania had the largest rise (+191.4%), nearly tripling. US +28.0%, UK +19.4%, Germany +16.9%. Chile and Colombia lack an endpoint; Türkiye and Costa Rica are excluded for flagged PPP anomalies. OECD data, constant 2025 prices at 2025 USD PPPs: https://datahub.io/core/oecd-average-wages
 
 ## Second angle
 

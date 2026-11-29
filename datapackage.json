@@ -61,19 +61,19 @@
             "name": "wage_usd_ppp_constant",
             "type": "number",
             "unit": "2025 US dollars (PPP)",
-            "description": "Average annual wage per full-time equivalent dependent employee, constant 2025 prices, converted at 2025 US dollar PPPs for private consumption (OECD UNIT_MEASURE=USD_PPP, PRICE_BASE=Q). The comparable series across countries. A few early values, and Costa Rica 2024, are repeated values with no national-currency counterpart; see README. Empty where OECD has no figure."
+            "description": "Average annual wage per full-time equivalent dependent employee, constant 2025 prices, converted at 2025 US dollar PPPs for private consumption (OECD UNIT_MEASURE=USD_PPP, PRICE_BASE=Q). The comparable series across countries. A few early values, and Costa Rica 2024, are repeated values with no national-currency counterpart; see README. Empty where OECD has no figure. See ppp_quality_flag."
           },
           {
             "name": "wage_ncu_constant",
             "type": "number",
             "unit": "national currency, constant 2025 prices",
-            "description": "Average annual wage per full-time equivalent dependent employee, constant 2025 prices, national currency (see currency; PRICE_BASE=Q). Not comparable across countries. Empty where OECD has no figure."
+            "description": "Average annual wage per full-time equivalent dependent employee, constant 2025 prices, national currency (see currency; PRICE_BASE=Q). Not comparable across countries. Empty where OECD has no figure. Iceland's observation-level base period is unspecified; see base_year."
           },
           {
             "name": "wage_ncu_current",
             "type": "number",
             "unit": "national currency, current prices",
-            "description": "Average annual wage per full-time equivalent dependent employee, current prices, national currency (see currency; PRICE_BASE=V). Includes inflation; not comparable across countries. Empty where OECD has no figure."
+            "description": "Average annual wage per full-time equivalent dependent employee, current prices, national currency (see currency; PRICE_BASE=V). Includes inflation; not comparable across countries. Empty where OECD has no figure. Iceland's observation-level base period is unspecified; see base_year."
           },
           {
             "name": "currency",
@@ -84,6 +84,11 @@
             "name": "base_year",
             "type": "string",
             "description": "OECD base period of the constant-price columns: 2025, or empty for Iceland, where OECD gives none."
+          },
+          {
+            "name": "ppp_quality_flag",
+            "type": "string",
+            "description": "Publisher-assigned caution flag, not OECD observation status: repeated_without_ncu = repeated PPP value without a national-currency counterpart; repeated_with_inconsistent_ncu = repeated PPP value inconsistent with the national-currency series; ppp_without_ncu = other PPP value without a national-currency counterpart. Empty means no identified anomaly of these types, not a guarantee of quality."
           }
         ],
         "primaryKey": [
