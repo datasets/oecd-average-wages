@@ -1,0 +1,31 @@
+{
+  "retrieved": "2026-11-29",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "av-an-wage.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_EARNINGS@AV_AN_WAGE,1.0/all?dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+      "bytes": 902241,
+      "sha256": "9cc7b48be4f13a17ff5c48ad6157733f6485aa7b23078f91289f4f490acbe36b",
+      "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE(1.0)",
+      "versionsListed": [
+        "1.0"
+      ],
+      "rows": 4031
+    },
+    {
+      "name": "av-an-wage-structure.xml",
+      "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@AV_AN_WAGE/1.0?references=all",
+      "bytes": 877699,
+      "sha256": "3ed61f1031a11c38b9760386347d21b81e4afe3e66ffc9e964ed7eccdeb1790a",
+      "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE(1.0)"
+    },
+    {
+      "name": "average-wages-method.pdf",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2023/07/oecd-employment-outlook-2023_904bcef3/average_wages.pdf",
+      "bytes": 172516,
+      "sha256": "fa8c650c03d8bd1c136f59e27125d52c8c663ae7a81ad026afd09a8b21a2e305",
+      "linkedAs": "http://www.oecd.org/els/emp/AVERAGE_WAGES.pdf"
+    }
+  ]
+}

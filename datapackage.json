@@ -1,0 +1,176 @@
+{
+  "name": "oecd-average-wages",
+  "title": "Average Annual Wages by Country from OECD",
+  "description": "Average annual wages per full-time and full-year equivalent dependent employee in the total economy, by country and year, from OECD (dataflow OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE) via the OECD Data Explorer API. Three measures: constant 2025 prices at 2025 US dollar PPPs for private consumption (the series for comparing countries), constant 2025 prices in national currency, and current prices in national currency. All 38 OECD member countries, 1990-2025 (start and end years vary), plus Bulgaria, Croatia and Romania in national currency only. Means from national accounts (wages and salaries divided by full-time equivalent employees), not survey medians. Values are OECD's, unchanged; do not rank countries in national currency. Frozen snapshot of 29 November 2026. Source: OECD. Package licence: CC BY 4.0; see the licensing assessment in the README (Source and licence) and archive/PROVENANCE.md.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International: package licence selected by the publisher. Our understanding is that OECD's data terms permit reuse with attribution; this is not a quotation of an explicit CC BY 4.0 designation for this source table. See https://www.oecd.org/en/about/terms-conditions.html and archive/PROVENANCE.md. Credit: OECD, Average annual wages.",
+      "path": "https://www.oecd.org/en/about/terms-conditions.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OECD Average annual wages (OECD Data Explorer dataflow OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE)",
+      "path": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@AV_AN_WAGE/latest"
+    },
+    {
+      "title": "OECD, Comparable estimates of average wages per full-time equivalent employee (methodology note)",
+      "path": "https://www.oecd.org/content/dam/oecd/en/publications/support-materials/2023/07/oecd-employment-outlook-2023_904bcef3/average_wages.pdf"
+    },
+    {
+      "title": "OECD Data Explorer SDMX API (how the data were retrieved)",
+      "path": "https://sdmx.oecd.org/public/rest/"
+    },
+    {
+      "title": "OECD Data Explorer (browse the same table)",
+      "path": "https://data-explorer.oecd.org/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-11-29"
+  },
+  "status": "structured",
+  "resources": [
+    {
+      "path": "data/average-wages.csv",
+      "name": "average-wages",
+      "title": "Average annual wages per full-time equivalent dependent employee, by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 country code (OECD REF_AREA code)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name, as given in OECD's data."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "wage_usd_ppp_constant",
+            "type": "number",
+            "unit": "2025 US dollars (PPP)",
+            "description": "Average annual wage per full-time equivalent dependent employee, constant 2025 prices, converted at 2025 US dollar PPPs for private consumption (OECD UNIT_MEASURE=USD_PPP, PRICE_BASE=Q). The comparable series across countries. A few early values, and Costa Rica 2024, are repeated values with no national-currency counterpart; see README. Empty where OECD has no figure."
+          },
+          {
+            "name": "wage_ncu_constant",
+            "type": "number",
+            "unit": "national currency, constant 2025 prices",
+            "description": "Average annual wage per full-time equivalent dependent employee, constant 2025 prices, national currency (see currency; PRICE_BASE=Q). Not comparable across countries. Empty where OECD has no figure."
+          },
+          {
+            "name": "wage_ncu_current",
+            "type": "number",
+            "unit": "national currency, current prices",
+            "description": "Average annual wage per full-time equivalent dependent employee, current prices, national currency (see currency; PRICE_BASE=V). Includes inflation; not comparable across countries. Empty where OECD has no figure."
+          },
+          {
+            "name": "currency",
+            "type": "string",
+            "description": "ISO 4217 code of the national currency in wage_ncu_constant and wage_ncu_current. Euro area members are in euros for all years."
+          },
+          {
+            "name": "base_year",
+            "type": "string",
+            "description": "OECD base period of the constant-price columns: 2025, or empty for Iceland, where OECD gives none."
+          }
+        ],
+        "primaryKey": [
+          "country_code",
+          "year"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "real-wages-selected",
+      "title": "Average annual wage, constant 2025 prices at 2025 USD PPPs, selected countries, 1990-2025",
+      "resources": [
+        "average-wages"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": {
+              "field": "country_code",
+              "oneOf": [
+                "USA",
+                "GBR",
+                "DEU",
+                "FRA",
+                "ITA",
+                "JPN",
+                "KOR",
+                "LTU"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.wage_usd_ppp_constant) && datum.wage_usd_ppp_constant !== ''"
+          },
+          {
+            "filter": "!(datum.country_code === 'DEU' && datum.year < 1991)"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.75
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "title": null,
+              "format": "d"
+            }
+          },
+          "y": {
+            "field": "wage_usd_ppp_constant",
+            "type": "quantitative",
+            "axis": {
+              "title": "2025 US dollars (PPP)"
+            }
+          },
+          "color": {
+            "field": "country",
+            "type": "nominal",
+            "title": null
+          },
+          "tooltip": [
+            {
+              "field": "country",
+              "type": "nominal"
+            },
+            {
+              "field": "year",
+              "type": "quantitative",
+              "format": "d"
+            },
+            {
+              "field": "wage_usd_ppp_constant",
+              "type": "quantitative",
+              "format": ",.0f",
+              "title": "wage, 2025 USD PPP"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
