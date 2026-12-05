@@ -1,6 +1,6 @@
 Average annual wages per full-time and full-year equivalent dependent employee, in the total economy, by country and year, from OECD. Three measures: constant prices at constant 2025 US dollar purchasing power parities (the series for comparing countries), constant 2025 prices in national currency, and current prices in national currency. All 38 OECD member countries, 1990-2025 (start and end years vary), plus Bulgaria, Croatia and Romania in national currency only. One tidy table, values as OECD publishes them. Source: OECD. Package licence: CC BY 4.0; see Source and licence.
 
-This is a snapshot of OECD's figures as retrieved on 29 November 2026; the data refreshes on a schedule (see Upkeep).
+This is a snapshot of OECD's figures as retrieved on 29 November 2026; updated quarterly (see Upkeep).
 
 ## What stands out
 
