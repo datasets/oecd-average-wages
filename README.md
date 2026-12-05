@@ -1,6 +1,6 @@
 Average annual wages per full-time and full-year equivalent dependent employee, in the total economy, by country and year, from OECD. Three measures: constant prices at constant 2025 US dollar purchasing power parities (the series for comparing countries), constant 2025 prices in national currency, and current prices in national currency. All 38 OECD member countries, 1990-2025 (start and end years vary), plus Bulgaria, Croatia and Romania in national currency only. One tidy table, values as OECD publishes them. Source: OECD. Package licence: CC BY 4.0; see Source and licence.
 
-This is a frozen snapshot of OECD's figures as retrieved on 29 November 2026. OECD's API has returned server errors to GitHub's automated runners before, so there is no scheduled refresh; `scripts/fetch.mjs` and `scripts/build.mjs` rebuild it by hand from the current OECD data.
+This is a snapshot of OECD's figures as retrieved on 29 November 2026; the data refreshes on a schedule (see Upkeep).
 
 ## What stands out
 
@@ -53,3 +53,7 @@ Values are copied unchanged from OECD (OECD displays them rounded to whole units
 Source: OECD, Average annual wages, retrieved from the OECD Data Explorer API, https://sdmx.oecd.org/public/rest/ (dataflow `OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE`, version 1.0, the only version listed). The same table can be browsed at https://data-explorer.oecd.org/. OECD's methodology note, "Comparable estimates of average wages per full-time equivalent employee", is archived from its link in the dataflow description. `archive/PROVENANCE.md` lists the requests and checksums.
 
 Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) is our licensing choice for this package, not a quotation of an explicit licence designation for this table. Our assessment is that OECD's data terms permit redistribution and adaptation with attribution: https://www.oecd.org/en/about/terms-conditions.html. Please cite: OECD (2026), Average annual wages, https://sdmx.oecd.org/public/rest/ (accessed 2026-11-29). This dataset is a reformatting of OECD's table and is not an official OECD product.
+
+## Upkeep
+
+Living: a GitHub Actions workflow (`.github/workflows/update.yml`) re-fetches the source every quarter (13th to 18th of January, April, July and October) and rebuilds `data/`. Source endpoint: dataflow `OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE` on the OECD Data Explorer SDMX API (`https://sdmx.oecd.org/public/rest/`, no key). The fetch uses curl, waits 15 seconds between requests and retries when OECD answers 429 or 500. If the data changed, the workflow pushes a `refresh/<date>` branch and opens an issue rather than committing to main, because this README and the view descriptions quote dated figures: update them, fact-check any changed headline number, then merge. The build stops if the structure or the numbers stop making sense. To refresh by hand, run `node scripts/fetch.mjs` and `node scripts/build.mjs`.
