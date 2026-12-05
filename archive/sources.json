@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-11-29",
+  "retrieved": "2026-12-05",
   "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
   "files": [
     {
@@ -16,8 +16,8 @@
     {
       "name": "av-an-wage-structure.xml",
       "url": "https://sdmx.oecd.org/public/rest/dataflow/OECD.ELS.SAE/DSD_EARNINGS@AV_AN_WAGE/1.0?references=all",
-      "bytes": 877699,
-      "sha256": "3ed61f1031a11c38b9760386347d21b81e4afe3e66ffc9e964ed7eccdeb1790a",
+      "bytes": 877700,
+      "sha256": "5a6fa690a82ae95680efd29ecef1fe4a892964ad91f841872ff733abe0148385",
       "dataflow": "OECD.ELS.SAE:DSD_EARNINGS@AV_AN_WAGE(1.0)"
     },
     {
