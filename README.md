@@ -1,3 +1,7 @@
+Mean annual wages per full-time, full-year equivalent employee from OECD, 1990–2025, with varying country coverage. Includes constant 2025 PPP dollars and current or constant national currency. Use PPP values for country comparisons; these are means, not medians.
+
+## Coverage and sources
+
 Average annual wages per full-time and full-year equivalent dependent employee, in the total economy, by country and year, from OECD. Three measures: constant prices at constant 2025 US dollar purchasing power parities (the series for comparing countries), constant 2025 prices in national currency, and current prices in national currency. All 38 OECD member countries, 1990-2025 (start and end years vary), plus Bulgaria, Croatia and Romania in national currency only. One tidy table, values as OECD publishes them. Source: OECD. Package licence: CC BY 4.0; see Source and licence.
 
 This is a snapshot of OECD's figures as retrieved on 29 November 2026; updated quarterly (see Upkeep).
